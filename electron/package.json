@@ -1,0 +1,16 @@
+{
+  "name": "hsr-warp-simulator-desktop",
+  "version": "1.0.0",
+  "description": "Honkai: Star Rail Warp Simulator (desktop wrapper, upstream Mantan21)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron-packager": "^17.1.2",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "electron": "^28.1.0"
+  }
+}

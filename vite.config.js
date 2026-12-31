@@ -1,7 +1,6 @@
 import path from 'path';
 import { defineConfig } from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
-import { sentrySvelteKit } from '@sentry/sveltekit';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { imagetools } from 'vite-imagetools';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -121,20 +120,6 @@ const manifest = {
 
 export default defineConfig({
 	plugins: [
-		sentrySvelteKit({
-			sentryUrl: 'https://491991121826437a991c013d90a8afc1@sink.mantan.dev',
-			authToken: 'ebdc849317a4a63604689ba0562be794730f8d4b4f557f8590496226bc8a930b',
-			bundleSizeOptimizations: {
-				excludeReplayIframe: true,
-				excludeReplayShadowDom: true,
-				excludeReplayWorker: true
-			},
-			sourcemaps: {
-				filesToDeleteAfterUpload: ['./build/internal/immutable/**/*.map', './build/sw.js.map']
-			},
-			project: 'hsr-warp-sim',
-			org: 'mantan-dev'
-		}),
 		imagetools({}),
 		sveltekit(),
 		devtoolsJson(),

@@ -1,0 +1,33 @@
+name: publish-release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact from successful build
+        uses: actions/download-artifact@v4
+        with:
+          name: hsr-warp-simulator-windows-x64
+          path: dist
+          run-id: 52976997984
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create release if missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0.0-desktop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create v1.0.0-desktop --repo "$GITHUB_REPOSITORY" --title "HSR Warp Simulator 桌面版（本地人声曲）" --notes "基于 Mantan21/HSR-Warp-Simulator 的上游人声曲本地化版"
+
+      - name: Upload asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l dist
+          gh release upload v1.0.0-desktop dist/hsr-warp-simulator-windows-x64.zip --repo "$GITHUB_REPOSITORY" --clobber

@@ -1,0 +1,57 @@
+name: build-windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build web app
+        run: pnpm build
+
+      - name: Copy web build into electron/static
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path electron/static | Out-Null
+          Copy-Item -Path "build/*" -Destination "electron/static" -Recurse -Force
+
+      - name: Install electron deps
+        working-directory: electron
+        run: npm install --no-audit --no-fund
+
+      - name: Package with electron-packager
+        working-directory: electron
+        shell: pwsh
+        run: |
+          npx electron-packager . "StarRailWarp" --platform=win32 --arch=x64 --electron-version=28.1.0 --overwrite --out=../dist
+
+      - name: Zip package
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist/StarRailWarp-win32-x64" -DestinationPath "hsr-warp-simulator-windows-x64.zip" -Force
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hsr-warp-simulator-windows-x64
+          path: hsr-warp-simulator-windows-x64.zip
+          if-no-files-found: error
+          retention-days: 30

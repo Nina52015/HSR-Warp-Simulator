@@ -2,26 +2,37 @@ import { t } from 'svelte-i18n';
 import { musics, albumList } from '$lib/stores/phonograph-store';
 
 const trackAlbums = {
-	'out-of-control': 'm4kdBdn',
-	'of-snow-and-ember': '4fq5BGg',
-	'svah-sanishyu': 'pKsGkwH',
-	'the-flapper-sinthome': 'Lx0h7B6',
-	'experience-the-paths-1': 'ZLhLMvZ',
-	'experience-the-paths-2': 'hBwzvZj',
-	inside: 'R2nsXP2',
-	'more-ost': ''
+	'laughter-2': '',
+	'inside': '',
+	'of-snow-and-ember': '',
+	'cave-3': '',
+	'ep6': '',
+	'cave-2': '',
+	'out-of-control': '',
+	'ripples': '',
+	'astral-theater-2': '',
+	'flares': '',
+	'white-night': '',
+	'svah-sanishyu': '',
+	'chasing-the-wind': '',
+	'interstellar-journey': '',
+	'ep1': '',
+	'nameless-faces': '',
+	'on-the-journey': '',
+	'ravings': '',
+	'side-quest-king': '',
+	'no-dazzle-no-break': '',
+	'laughter-3': '',
 };
 
 export const loadTracks = async () => {
 	const trackList = [];
 	const albums = Object.keys(trackAlbums);
 	albumList.set([...albums, 'custom-musics']);
-
-	for (let i = 0; i < albums.length; i++) {
-		const album = albums[i];
-		const data = await import(`../../data/tracks/${album}.json`);
-		const tracks = data.default;
-
+	const data = await import('../../data/tracks/catalog.json');
+	const catalog = data.default;
+	for (const album of albums) {
+		const tracks = catalog[album] || {};
 		Object.keys(tracks).forEach((sourceID) => {
 			const item = tracks[sourceID];
 			if (!item) return;
@@ -33,45 +44,22 @@ export const loadTracks = async () => {
 	musics.set(trackList);
 };
 
-const albumCover = (album, images) => {
-	const albums = Object.keys(trackAlbums).filter((key) => !!trackAlbums[key]);
-	if (albums.includes(album)) {
-		const sizes = [256, 384, 512];
-		const artwork = sizes.map((size) => {
-			const src = `https://imagecdn.app/v2/image/https%3A%2F%2Fi.ibb.co%2F${trackAlbums[album]}%2F${album}.webp?width=${size}`;
-			const type = 'image/webp';
-			const sizes = `${size}x${size}`;
-			return { src, type, sizes };
-		});
-		return artwork;
+const albumCover = (album, images = []) => {
+	if (album in trackAlbums) {
+		return [{ src: `/tracks/cover/${album}.jpg`, sizes: '512x512', type: 'image/jpeg' }];
 	}
-
-	// Use YT Thumbnail as Album Cover
-	const artwork = images.map(({ height, width, url }) => {
-		return {
-			src: url,
-			sizes: `${width}x${height}`,
-			type: 'image/png'
-		};
-	});
-
-	return artwork;
+	return images.map(({ height, width, url }) => ({ src: url, sizes: `${width}x${height}`, type: 'image/png' }));
 };
 
 const albumTitle = (album) => {
 	let localeAlbum;
-	t.subscribe((l) => {
-		if (!album.match('paths')) return (localeAlbum = l(`phonograph.${album}`));
-		const vol = album.split('-').reverse()[0];
-		localeAlbum = `${l('phonograph.experience-the-paths')} - ${vol}`;
-	});
+	t.subscribe((l) => { localeAlbum = l(`phonograph.${album}`); });
 	return localeAlbum;
 };
 
 export const mediaSessionHandler = (args) => {
 	if (!args) return new MediaMetadata(null);
 	const { title, album, artist = 'Hoyo-MiX', images = [] } = args;
-
 	if ('mediaSession' in navigator) {
 		navigator.mediaSession.metadata = new MediaMetadata({
 			album: albumTitle(album),

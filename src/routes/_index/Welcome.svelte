@@ -5,7 +5,6 @@
 
 	import { logs } from '$lib/data/logs.json';
 	import { isPWA, proUser } from '$lib/stores/app-store';
-	import accessKey from '$lib/helpers/access-key';
 	import { initTrack } from '$lib/helpers/sounds/phonograph';
 	import { browserDetect } from '$lib/helpers/mobile-detect';
 	import { playSfx } from '$lib/helpers/sounds/audiofx';
@@ -13,28 +12,10 @@
 	let savedKey = '';
 	let dateExpired = '';
 
-	const retry = () => {
-		console.log('reconecting...');
-		const timer = setTimeout(() => {
-			clearTimeout(timer);
-			verifyKey();
-		}, 10000);
-	};
-
 	const verifyKey = async () => {
-		const { validity, status } = await accessKey.initialLoad();
-		if (status === 'offline') return retry();
-
-		proUser.set(!!validity);
-		// if ($isPWA) return showAd.set(false);
-		showAd.set(!validity);
+		proUser.set(true);
+		showAd.set(false);
 	};
-
-	onMount(async () => {
-		const { expiryDate, storedKey } = await accessKey.initialLoad();
-		dateExpired = expiryDate;
-		savedKey = storedKey;
-	});
 
 	const showAd = getContext('showAd');
 	const closeWelcomeScreen = getContext('closeGreeting');

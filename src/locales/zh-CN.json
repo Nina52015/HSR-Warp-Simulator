@@ -353,7 +353,7 @@
 		"the-flapper-sinthome": "飞来波的圣状",
 		"of-snow-and-ember": "雪融于烬",
 		"experience-the-paths": "行于命途",
-		"inside": "INSIDE",
+		"inside": "空气蛹 INSIDE",
 		"more-ost": "更多音乐和OST",
 		"custom-musics": "自定义音乐",
 		"currentSong": "当前音乐",
@@ -369,6 +369,23 @@
 		"addTrack": "添加曲目",
 		"removeTrack": "移除曲目",
 		"duplicatedTrack": "\"{trackTitle}\"已经在\"{albumName}\"列出",
-		"failedToFetch": "获取曲目信息失败"
+		"failedToFetch": "获取曲目信息失败",
+		"laughter-2": "神说要有笑（中篇）",
+		"cave-3": "洞穴寓言（下篇）",
+		"ep6": "行于命途 Vol.6",
+		"cave-2": "洞穴寓言（中篇）",
+		"ripples": "昔涟",
+		"astral-theater-2": "星空剧场 Vol.2",
+		"flares": "耀斑",
+		"white-night": "不眠之夜",
+		"chasing-the-wind": "唯有追赶风的方向",
+		"interstellar-journey": "星间旅行",
+		"ep1": "行于命途",
+		"nameless-faces": "何者",
+		"on-the-journey": "不虚此行",
+		"ravings": "痴人说梦",
+		"side-quest-king": "天生鬼才",
+		"no-dazzle-no-break": "不乱不破",
+		"laughter-3": "神说要有笑（下篇）"
 	}
 }

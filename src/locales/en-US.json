@@ -369,6 +369,23 @@
 		"addTrack": "Add Track",
 		"removeTrack": "Remove Track",
 		"duplicatedTrack": "\"{trackTitle}\" is already listed in \"{albumName}\" album",
-		"failedToFetch": "Failed to Fetch Track Information"
+		"failedToFetch": "Failed to Fetch Track Information",
+		"laughter-2": "Let There Be Laughter (Part 2)",
+		"cave-3": "Allegory of the Cave (Part 3)",
+		"ep6": "Experience the Paths Vol.6",
+		"cave-2": "Allegory of the Cave (Part 2)",
+		"ripples": "Ripples of Past Reverie",
+		"astral-theater-2": "Astral Theater Vol.2",
+		"flares": "Flares of the Blazing Sun",
+		"white-night": "WHITE NIGHT",
+		"chasing-the-wind": "Only by Chasing the Wind",
+		"interstellar-journey": "Interstellar Journey",
+		"ep1": "Experience the Paths",
+		"nameless-faces": "Nameless Faces",
+		"on-the-journey": "On the Journey",
+		"ravings": "Ravings",
+		"side-quest-king": "Side Quest King",
+		"no-dazzle-no-break": "No Dazzle, No Break",
+		"laughter-3": "Let There Be Laughter (Part 3)"
 	}
 }

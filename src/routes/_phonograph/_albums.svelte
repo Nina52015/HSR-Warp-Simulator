@@ -26,7 +26,7 @@
 					<span></span>
 				</div>
 				<picture class="cover">
-					<img src={$assets[`album_${name}.webp`]} alt={name} />
+					<img src={$assets[`album_${name}.webp`] || `/tracks/cover/${name}.jpg`} alt={name} />
 				</picture>
 				<div class="disc">
 					<img src={$assets['music-disc.webp']} alt="disc" />

@@ -5,17 +5,27 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Download artifact from successful build
+      - name: Find latest successful build-windows run
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RID=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build-windows.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          echo "run_id=$RID" >> "$GITHUB_OUTPUT"
+          echo "using run $RID"
+
+      - name: Download artifact
         uses: actions/download-artifact@v4
         with:
           name: hsr-warp-simulator-windows-x64
           path: dist
-          run-id: 52976997984
+          run-id: ${{ steps.find.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Create release if missing
@@ -31,3 +41,4 @@ jobs:
         run: |
           ls -l dist
           gh release upload v1.0.0-desktop dist/hsr-warp-simulator-windows-x64.zip --repo "$GITHUB_REPOSITORY" --clobber
+

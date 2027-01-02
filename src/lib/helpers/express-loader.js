@@ -12,6 +12,22 @@ const expressList = [
 ];
 
 export const check = async () => {
+	// Desktop build ships the videos locally: reference them directly
+	// instead of copying ~62MB into IndexedDB on first run.
+	try {
+		const heads = await Promise.all(
+			expressList.map((key) => fetch(`/videos/${key}`, { method: 'HEAD' }))
+		);
+		if (heads.every((r) => r.ok)) {
+			assets.update((v) => {
+				expressList.forEach((key) => (v[key] = `/videos/${key}`));
+				return v;
+			});
+			return true;
+		}
+	} catch (e) {
+		// fall through to the IndexedDB cache check
+	}
 	const loadedData = [];
 
 	for (let i = 0; i < expressList.length; i++) {

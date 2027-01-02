@@ -1,4 +1,4 @@
-const { app, BrowserWindow, screen } = require('electron');
+const { app, BrowserWindow, screen, shell } = require('electron');
 const express = require('express');
 const path = require('path');
 
@@ -65,9 +65,37 @@ function createWindow() {
     setTimeout(() => {
         try { if (win && !win.isDestroyed() && !win.isVisible()) { try { win.maximize(); } catch (e) {} win.show(); } } catch (err) {}
     }, 4000);
+    // External links (donate/share/video) open in the system browser,
+    // never replace the simulator page.
+    win.webContents.setWindowOpenHandler(({ url }) => {
+        if (/^https?:\/\//.test(url) && !url.startsWith('http://localhost')) {
+            shell.openExternal(url);
+            return { action: 'deny' };
+        }
+        return { action: 'allow' };
+    });
+    win.webContents.on('will-navigate', (event, url) => {
+        if (/^https?:\/\//.test(url) && !url.startsWith('http://localhost')) {
+            event.preventDefault();
+            shell.openExternal(url);
+        }
+    });
     const port = server.address().port;
     win.loadURL('http://localhost:' + port);
     win.on('closed', () => { win = null; });
+}
+
+// Single instance: a second launch would fall back to a random port
+// and look like a separate save file.
+if (!app.requestSingleInstanceLock()) {
+    app.quit();
+} else {
+    app.on('second-instance', () => {
+        if (win && !win.isDestroyed()) {
+            if (win.isMinimized()) win.restore();
+            win.focus();
+        }
+    });
 }
 
 app.on('ready', () => {

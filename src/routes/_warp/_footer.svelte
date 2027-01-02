@@ -86,9 +86,9 @@
 
 		warpResult = tmp;
 		handleGachaAnimation(warpResult);
-		if (isUnlimited) return;
+		// Rewards always settle; unlimited mode only skips the ticket cost
 		updateMilestones();
-		updateBalance(bannerToRoll);
+		if (!isUnlimited) updateBalance(bannerToRoll);
 	};
 
 	const reroll = () => {

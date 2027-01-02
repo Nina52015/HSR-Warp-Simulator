@@ -77,12 +77,12 @@
 		wakeLock(); // Prevent screen off while open the app
 		await IDBUpdater(); // update site data to the newer version
 
-		// Service Worker for Faster Load
-		if ('serviceWorker' in navigator && !dev) {
-			navigator.serviceWorker.register('/sw.js'); // /dev-sw.js?dev-sw
+		// Service Worker only on the hosted web version. In the desktop
+		// build (localhost) it would serve stale cached assets after updates.
+		const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+		if ('serviceWorker' in navigator && !dev && !isLocal) {
+			navigator.serviceWorker.register('/sw.js');
 		}
-		// prevent Righ click (hold on android) on production mode
-		if (!dev) document.addEventListener('contextmenu', (e) => e.preventDefault());
 	});
 </script>
 

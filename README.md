@@ -1,3 +1,25 @@
+# 星穹铁道跃迁模拟器 · 桌面版（本地人声曲）
+
+> 基于 Mantan21/HSR-Warp-Simulator 的桌面离线版：留声机人声曲全部本地化，
+> 不联网也能抽卡、听歌。
+
+## 📦 下载与使用
+
+1. 在本仓库 **Releases** 页面下载最新版 zip（历史版本保留，可回退）
+2. 解压后双击 `StarRailWarp.exe`
+3. 防火墙弹窗点**允许**；出现「未知发布者」→ **更多信息 → 仍要运行**
+
+> 不需要安装、不需要管理员权限、不需要联网。
+> 升级直接覆盖程序文件夹即可，抽卡记录/保底/设置存在系统 AppData，不会被覆盖。
+
+## 🔧 桌面版改动
+
+相对上游的逐文件改动见 [CHANGES.md](./CHANGES.md)。
+
+---
+
+## 以下为上游原始 README
+
 # Honkai: Star Rail Warp Simulator
 
 ![License](https://badgen.net/github/license/Mantan21/HSR-Warp-Simulator?icon:github) ![Repo Size](https://img.shields.io/github/repo-size/Mantan21/HSR-Warp-Simulator?color=fa0) [![CodeFactor](https://www.codefactor.io/repository/github/mantan21/hsr-warp-simulator/badge)](https://www.codefactor.io/repository/github/mantan21/hsr-warp-simulator) ![Status](https://badgen.net/github/checks/Mantan21/HSR-Warp-Simulator) ![Code Standard](https://badgen.net/badge/code%20style/standard/f2a) [![Trakteer](https://badgen.net/badge/Trakteer/Mantan21/BE1E2D)](https://trakteer.id/mantan21)

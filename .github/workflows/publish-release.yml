@@ -2,6 +2,11 @@ name: publish-release
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag'
+        required: false
+        default: 'v2'
 
 permissions:
   contents: write
@@ -32,13 +37,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.0.0-desktop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create v1.0.0-desktop --repo "$GITHUB_REPOSITORY" --title "HSR Warp Simulator 桌面版（本地人声曲）" --notes "基于 Mantan21/HSR-Warp-Simulator 的上游人声曲本地化版"
+          TAG="${{ inputs.tag }}"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "HSR Warp Simulator 桌面版 $TAG" --notes "基于 Mantan21/HSR-Warp-Simulator 的上游人声曲本地化版"
 
-      - name: Upload asset
+      - name: Upload asset + SHA256
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ls -l dist
-          gh release upload v1.0.0-desktop dist/hsr-warp-simulator-windows-x64.zip --repo "$GITHUB_REPOSITORY" --clobber
-
+          TAG="${{ inputs.tag }}"
+          ZIP=dist/hsr-warp-simulator-windows-x64.zip
+          sha256sum "$ZIP" | tee sha256.txt
+          gh release upload "$TAG" "$ZIP" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$TAG" sha256.txt --repo "$GITHUB_REPOSITORY" --clobber

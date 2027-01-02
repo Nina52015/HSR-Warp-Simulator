@@ -9,14 +9,13 @@
 		showStarterBanner
 	} from '$lib/stores/app-store';
 	import { playSfx } from '$lib/helpers/sounds/audiofx';
-	import { pauseTrack, resumeTrack } from '$lib/helpers/sounds/phonograph';
+	import { initTrack, pauseTrack, resumeTrack } from '$lib/helpers/sounds/phonograph';
 	import { importLocalConfig, setBannerVersionAndPhase } from '$lib/helpers/dataAPI/storage-reader';
 	import { browserState } from '$lib/helpers/page-navigation';
 	import { handleShowStarter, initializeBanner } from '$lib/helpers/banner-loader';
 	import { userCurrencies } from '$lib/helpers/shop-price';
 	import { localConfig } from '$lib/helpers/dataAPI/api-localstorage';
 
-	import Welcome from './_index/Welcome.svelte';
 	import PreloadExpress from './_index/PreloadExpress.svelte';
 	import Banners from './_warp/index.svelte';
 	import Menu from './_menu/index.svelte';
@@ -35,7 +34,7 @@
 	};
 
 	let status;
-	let welcomeScreen = true;
+	let welcomeScreen = false;
 	setContext('closeGreeting', () => (welcomeScreen = false));
 
 	let pageActive = 'index';
@@ -85,6 +84,11 @@
 
 		// Detect Currencies
 		userCurrencies.init();
+
+		// Auto start phonograph (replaces the welcome screen button)
+		setTimeout(() => {
+			try { initTrack(); } catch (e) {}
+		}, 1200);
 
 		// Play track
 		handleTrack();
@@ -175,7 +179,4 @@
 	<svelte:component this={ModalConvert} />
 {/if}
 
-{#if welcomeScreen}
-	<Welcome />
-{/if}
 <PreloadExpress />
